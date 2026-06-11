@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modern "Clean Pro" Palette (Blue, Green, Neutrals) -->
+    <color name="primary">#2563EB</color> <!-- Strong Modern Blue -->
+    <color name="primary_dark">#1E40AF</color>
+    <color name="primary_light">#DBEAFE</color>
+    
+    <color name="secondary">#10B981</color> <!-- Vibrant Emerald Green -->
+    <color name="secondary_dark">#059669</color>
+    <color name="secondary_light">#D1FAE5</color>
+    
+    <!-- Neutrals (Minimalist) -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="bg_light">#F8FAFC</color> <!-- Very Light Slate -->
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1F5F9</color>
+    
+    <!-- Text (High Contrast) -->
+    <color name="text_primary">#0F172A</color> <!-- Deep Navy -->
+    <color name="text_secondary">#475569</color> <!-- Medium Slate -->
+    <color name="text_muted">#94A3B8</color>
+    
+    <!-- Status -->
+    <color name="success">#10B981</color>
+    <color name="error">#EF4444</color>
+    <color name="warning">#F59E0B</color>
+    
+    <!-- UI Elements -->
+    <color name="border_light">#E2E8F0</color>
+    <color name="border_subtle">#E2E8F0</color>
+    <color name="divider">#F1F5F9</color>
+    
+    <!-- Legacy/Alias for compatibility -->
+    <color name="bg_dark">@color/bg_light</color> <!-- Redirecting old dark bg to new light bg -->
+    <color name="dark_bg">@color/bg_light</color>
+    <color name="card_bg">@color/white</color>
+    <color name="card_background">@color/white</color>
+    <color name="surface_dark">@color/white</color>
+    <color name="text_tertiary">@color/text_muted</color>
+    <color name="border_medium">@color/border_light</color>
+</resources>

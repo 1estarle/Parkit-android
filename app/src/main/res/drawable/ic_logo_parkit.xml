@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Outer Circle with Gradient -->
+    <path
+        android:pathData="M60,10C32.4,10 10,32.4 10,60s22.4,50 50,50s50,-22.4 50,-50S87.6,10 60,10z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="45"
+                android:endColor="@color/secondary"
+                android:startColor="@color/primary"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Inner P letter -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M45,35h20c8.3,0 15,6.7 15,15s-6.7,15 -15,15H55v20h-10V35z M55,55h10c2.8,0 5,-2.2 5,-5s-2.2,-5 -5,-5H55V55z" />
+
+</vector>

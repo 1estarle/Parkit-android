@@ -1,0 +1,118 @@
+[
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_price_badge_bg.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\price_badge_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_step_images.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\step_images.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_item_parking_spot.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\item_parking_spot.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_step_availability.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\step_availability.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_rounded_input_bg.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\rounded_input_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_profile.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_bottom_sheet_bg.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\bottom_sheet_bg.xml"
+    },
+    {
+        "merged": "com.parkit.app-debug-38:/layout_activity_booking_history.xml.flat",
+        "source": "com.parkit.app-main-40:/layout/activity_booking_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_gradient_overlay.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\gradient_overlay.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_step_features.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\step_features.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_item_booking_history.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\item_booking_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_booking.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_booking.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_register.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_register.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_spot_detail.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_spot_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_dashboard.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_dashboard.xml"
+    },
+    {
+        "merged": "com.parkit.app-debug-38:/layout_item_booking_history.xml.flat",
+        "source": "com.parkit.app-main-40:/layout/item_booking_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_button_gradient_bg.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\button_gradient_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_map.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_map.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_step_basic_info.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\step_basic_info.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_item_review.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\item_review.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_dialog_payment.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\dialog_payment.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_ic_logo_parkit.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\ic_logo_parkit.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_booking_history.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_booking_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\drawable_ic_placeholder.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\drawable\\ic_placeholder.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_item_amenity.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\item_amenity.xml"
+    },
+    {
+        "merged": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-debug-38:\\layout_activity_publish_spot.xml.flat",
+        "source": "C:\\Users\\bhorm\\.gradle\\daemon\\8.13\\com.parkit.app-main-40:\\layout\\activity_publish_spot.xml"
+    }
+]
