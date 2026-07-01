@@ -13,7 +13,9 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.parkit.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -24,10 +26,16 @@ public final class ActivityMainBinding implements ViewBinding {
   private final CoordinatorLayout rootView;
 
   @NonNull
+  public final ExtendedFloatingActionButton fabPublish;
+
+  @NonNull
   public final ChipGroup filterChips;
 
   @NonNull
   public final ImageButton profileButton;
+
+  @NonNull
+  public final MaterialCardView profileCard;
 
   @NonNull
   public final EditText searchInput;
@@ -38,12 +46,16 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final TextView userGreeting;
 
-  private ActivityMainBinding(@NonNull CoordinatorLayout rootView, @NonNull ChipGroup filterChips,
-      @NonNull ImageButton profileButton, @NonNull EditText searchInput,
-      @NonNull RecyclerView spotsRecycler, @NonNull TextView userGreeting) {
+  private ActivityMainBinding(@NonNull CoordinatorLayout rootView,
+      @NonNull ExtendedFloatingActionButton fabPublish, @NonNull ChipGroup filterChips,
+      @NonNull ImageButton profileButton, @NonNull MaterialCardView profileCard,
+      @NonNull EditText searchInput, @NonNull RecyclerView spotsRecycler,
+      @NonNull TextView userGreeting) {
     this.rootView = rootView;
+    this.fabPublish = fabPublish;
     this.filterChips = filterChips;
     this.profileButton = profileButton;
+    this.profileCard = profileCard;
     this.searchInput = searchInput;
     this.spotsRecycler = spotsRecycler;
     this.userGreeting = userGreeting;
@@ -76,6 +88,12 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.fab_publish;
+      ExtendedFloatingActionButton fabPublish = ViewBindings.findChildViewById(rootView, id);
+      if (fabPublish == null) {
+        break missingId;
+      }
+
       id = R.id.filter_chips;
       ChipGroup filterChips = ViewBindings.findChildViewById(rootView, id);
       if (filterChips == null) {
@@ -85,6 +103,12 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.profile_button;
       ImageButton profileButton = ViewBindings.findChildViewById(rootView, id);
       if (profileButton == null) {
+        break missingId;
+      }
+
+      id = R.id.profile_card;
+      MaterialCardView profileCard = ViewBindings.findChildViewById(rootView, id);
+      if (profileCard == null) {
         break missingId;
       }
 
@@ -106,8 +130,8 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityMainBinding((CoordinatorLayout) rootView, filterChips, profileButton,
-          searchInput, spotsRecycler, userGreeting);
+      return new ActivityMainBinding((CoordinatorLayout) rootView, fabPublish, filterChips,
+          profileButton, profileCard, searchInput, spotsRecycler, userGreeting);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

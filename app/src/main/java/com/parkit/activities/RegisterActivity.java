@@ -4,20 +4,27 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.parkit.R;
 import com.parkit.models.User;
+import com.parkit.utils.ApiClient;       // Importamos tu ApiClient
+import com.parkit.utils.ParkitService;   // Enlazado correctamente con tu interfaz
 import com.parkit.utils.AuthManager;
 import com.parkit.utils.ToastUtil;
+
+import retrofit2.Call;                    // Importación necesaria para Retrofit
+import retrofit2.Callback;                // Importación necesaria para Retrofit
+import retrofit2.Response;                // Importación necesaria para Retrofit
 
 public class RegisterActivity extends AppCompatActivity {
 
     private EditText nameInput, emailInput, passwordInput, confirmPasswordInput, phoneInput;
-    private RadioGroup roleGroup;
+    private MaterialButtonToggleGroup roleToggleGroup;
     private Button registerButton;
     private TextView loginLink;
     private AuthManager authManager;
@@ -35,12 +42,18 @@ public class RegisterActivity extends AppCompatActivity {
         passwordInput = findViewById(R.id.password_input);
         confirmPasswordInput = findViewById(R.id.confirm_password_input);
         phoneInput = findViewById(R.id.phone_input);
-        roleGroup = findViewById(R.id.role_group);
+        roleToggleGroup = findViewById(R.id.role_toggle_group);
         registerButton = findViewById(R.id.register_button);
         loginLink = findViewById(R.id.login_link);
 
+        ImageButton backButton = findViewById(R.id.back_button);
+        if (backButton != null) {
+            backButton.setOnClickListener(v -> finish());
+        }
+
         // Click listeners
         registerButton.setOnClickListener(v -> handleRegister());
+
         loginLink.setOnClickListener(v -> {
             finish();
         });
@@ -75,33 +88,63 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        int selectedRoleId = roleGroup.getCheckedRadioButtonId();
+        int selectedRoleId = roleToggleGroup.getCheckedButtonId();
         String role = selectedRoleId == R.id.role_landlord ? "arrendador" : "cliente";
 
-        simulateRegister(name, email, role, phone);
+        // Cambiamos el método simulado por la llamada real de red
+        executeRealRegister(name, email, password, role, phone);
     }
 
-    private void simulateRegister(String name, String email, String role, String phone) {
-        // Crear usuario simulado
-        User user = new User();
-        user.setId("user_" + System.currentTimeMillis());
-        user.setName(name);
-        user.setEmail(email);
-        user.setRole(role);
-        user.setPhone(phone);
-        user.setAvatar("https://via.placeholder.com/150");
-        user.setToken("demo_token_" + System.currentTimeMillis());
+    // 🛠️ FUNCIÓN CONECTADA A TU BASE DE DATOS MEDIANTE PARKITSERVICE
+    private void executeRealRegister(String name, String email, String password, String role, String phone) {
+        // 1. Instanciar el servicio de red usando el ApiClient y ParkitService
+        ParkitService apiService = ApiClient.createService(ParkitService.class);
 
-        // Guardar sesión
-        authManager.saveUser(user);
-        authManager.setLoggedIn(true);
+        // 2. Empacar los datos en el objeto que viajará hacia el Backend en Node.js
+        User registerRequest = new User();
+        registerRequest.setName(name);
+        registerRequest.setEmail(email);
+        registerRequest.setPassword(password); // Viaja de forma segura en el cuerpo de la petición
+        registerRequest.setRole(role);
+        registerRequest.setPhone(phone.isEmpty() ? null : phone);
 
-        ToastUtil.showSuccess(this, "✅ Cuenta creada exitosamente");
+        // Bloquear el botón momentáneamente para evitar múltiples registros accidentales
+        registerButton.setEnabled(false);
 
-        // Navegar a Home
-        Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+        // 3. Disparar la petición asíncrona hacia Node.js + PostgreSQL
+        apiService.register(registerRequest).enqueue(new Callback<User>() {
+            @Override
+            public void onResponse(Call<User> call, Response<User> response) {
+                // Habilitar el botón nuevamente al recibir respuesta del servidor
+                registerButton.setEnabled(true);
+
+                if (response.isSuccessful() && response.body() != null) {
+                    // Servidor guardó el registro con éxito y nos devuelve el usuario estructurado con su ID real
+                    User createdUser = response.body();
+
+                    // Guardar la sesión activa de forma local
+                    authManager.saveUser(createdUser);
+                    authManager.setLoggedIn(true);
+
+                    ToastUtil.showSuccess(RegisterActivity.this, "✅ Cuenta creada exitosamente en base de datos");
+
+                    // Redireccionar al Home (MainActivity)
+                    Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                } else {
+                    // Errores controlados devueltos por el backend (ej: correo ya en uso)
+                    ToastUtil.showError(RegisterActivity.this, "Fallo al registrar: El correo ya se encuentra en uso");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<User> call, Throwable t) {
+                // Error físico de infraestructura de red (servidor local apagado o desconectado)
+                registerButton.setEnabled(true);
+                ToastUtil.showError(RegisterActivity.this, "Error de red: Conexión rechazada por el servidor");
+            }
+        });
     }
 }

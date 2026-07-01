@@ -4,14 +4,16 @@ package com.parkit.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.parkit.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -19,22 +21,25 @@ import java.lang.String;
 
 public final class ActivityProfileBinding implements ViewBinding {
   @NonNull
-  private final ScrollView rootView;
+  private final CoordinatorLayout rootView;
 
   @NonNull
   public final ImageView avatarImage;
 
   @NonNull
-  public final Button dashboardButton;
+  public final ImageButton backButton;
+
+  @NonNull
+  public final MaterialButton dashboardButton;
 
   @NonNull
   public final TextView emailText;
 
   @NonNull
-  public final Button historyButton;
+  public final MaterialButton historyButton;
 
   @NonNull
-  public final Button logoutButton;
+  public final MaterialButton logoutButton;
 
   @NonNull
   public final TextView nameText;
@@ -45,12 +50,18 @@ public final class ActivityProfileBinding implements ViewBinding {
   @NonNull
   public final TextView roleText;
 
-  private ActivityProfileBinding(@NonNull ScrollView rootView, @NonNull ImageView avatarImage,
-      @NonNull Button dashboardButton, @NonNull TextView emailText, @NonNull Button historyButton,
-      @NonNull Button logoutButton, @NonNull TextView nameText, @NonNull TextView phoneText,
-      @NonNull TextView roleText) {
+  @NonNull
+  public final SwitchMaterial switchLandlordMode;
+
+  private ActivityProfileBinding(@NonNull CoordinatorLayout rootView,
+      @NonNull ImageView avatarImage, @NonNull ImageButton backButton,
+      @NonNull MaterialButton dashboardButton, @NonNull TextView emailText,
+      @NonNull MaterialButton historyButton, @NonNull MaterialButton logoutButton,
+      @NonNull TextView nameText, @NonNull TextView phoneText, @NonNull TextView roleText,
+      @NonNull SwitchMaterial switchLandlordMode) {
     this.rootView = rootView;
     this.avatarImage = avatarImage;
+    this.backButton = backButton;
     this.dashboardButton = dashboardButton;
     this.emailText = emailText;
     this.historyButton = historyButton;
@@ -58,11 +69,12 @@ public final class ActivityProfileBinding implements ViewBinding {
     this.nameText = nameText;
     this.phoneText = phoneText;
     this.roleText = roleText;
+    this.switchLandlordMode = switchLandlordMode;
   }
 
   @Override
   @NonNull
-  public ScrollView getRoot() {
+  public CoordinatorLayout getRoot() {
     return rootView;
   }
 
@@ -93,8 +105,14 @@ public final class ActivityProfileBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.back_button;
+      ImageButton backButton = ViewBindings.findChildViewById(rootView, id);
+      if (backButton == null) {
+        break missingId;
+      }
+
       id = R.id.dashboard_button;
-      Button dashboardButton = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton dashboardButton = ViewBindings.findChildViewById(rootView, id);
       if (dashboardButton == null) {
         break missingId;
       }
@@ -106,13 +124,13 @@ public final class ActivityProfileBinding implements ViewBinding {
       }
 
       id = R.id.history_button;
-      Button historyButton = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton historyButton = ViewBindings.findChildViewById(rootView, id);
       if (historyButton == null) {
         break missingId;
       }
 
       id = R.id.logout_button;
-      Button logoutButton = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton logoutButton = ViewBindings.findChildViewById(rootView, id);
       if (logoutButton == null) {
         break missingId;
       }
@@ -135,8 +153,15 @@ public final class ActivityProfileBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityProfileBinding((ScrollView) rootView, avatarImage, dashboardButton,
-          emailText, historyButton, logoutButton, nameText, phoneText, roleText);
+      id = R.id.switch_landlord_mode;
+      SwitchMaterial switchLandlordMode = ViewBindings.findChildViewById(rootView, id);
+      if (switchLandlordMode == null) {
+        break missingId;
+      }
+
+      return new ActivityProfileBinding((CoordinatorLayout) rootView, avatarImage, backButton,
+          dashboardButton, emailText, historyButton, logoutButton, nameText, phoneText, roleText,
+          switchLandlordMode);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

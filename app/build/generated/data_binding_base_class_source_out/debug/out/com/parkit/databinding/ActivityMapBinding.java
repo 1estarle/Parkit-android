@@ -4,12 +4,14 @@ package com.parkit.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.RelativeLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.parkit.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -24,13 +26,31 @@ public final class ActivityMapBinding implements ViewBinding {
   public final ImageButton backButton;
 
   @NonNull
-  public final MapView map;
+  public final Button btnGetDirections;
+
+  @NonNull
+  public final FloatingActionButton btnMyLocation;
+
+  @NonNull
+  public final FloatingActionButton btnZoomIn;
+
+  @NonNull
+  public final FloatingActionButton btnZoomOut;
+
+  @NonNull
+  public final MapView mapview;
 
   private ActivityMapBinding(@NonNull RelativeLayout rootView, @NonNull ImageButton backButton,
-      @NonNull MapView map) {
+      @NonNull Button btnGetDirections, @NonNull FloatingActionButton btnMyLocation,
+      @NonNull FloatingActionButton btnZoomIn, @NonNull FloatingActionButton btnZoomOut,
+      @NonNull MapView mapview) {
     this.rootView = rootView;
     this.backButton = backButton;
-    this.map = map;
+    this.btnGetDirections = btnGetDirections;
+    this.btnMyLocation = btnMyLocation;
+    this.btnZoomIn = btnZoomIn;
+    this.btnZoomOut = btnZoomOut;
+    this.mapview = mapview;
   }
 
   @Override
@@ -66,13 +86,38 @@ public final class ActivityMapBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.map;
-      MapView map = ViewBindings.findChildViewById(rootView, id);
-      if (map == null) {
+      id = R.id.btn_get_directions;
+      Button btnGetDirections = ViewBindings.findChildViewById(rootView, id);
+      if (btnGetDirections == null) {
         break missingId;
       }
 
-      return new ActivityMapBinding((RelativeLayout) rootView, backButton, map);
+      id = R.id.btn_my_location;
+      FloatingActionButton btnMyLocation = ViewBindings.findChildViewById(rootView, id);
+      if (btnMyLocation == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_zoom_in;
+      FloatingActionButton btnZoomIn = ViewBindings.findChildViewById(rootView, id);
+      if (btnZoomIn == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_zoom_out;
+      FloatingActionButton btnZoomOut = ViewBindings.findChildViewById(rootView, id);
+      if (btnZoomOut == null) {
+        break missingId;
+      }
+
+      id = R.id.mapview;
+      MapView mapview = ViewBindings.findChildViewById(rootView, id);
+      if (mapview == null) {
+        break missingId;
+      }
+
+      return new ActivityMapBinding((RelativeLayout) rootView, backButton, btnGetDirections,
+          btnMyLocation, btnZoomIn, btnZoomOut, mapview);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

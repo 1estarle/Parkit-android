@@ -38,6 +38,9 @@ public final class ActivitySpotDetailBinding implements ViewBinding {
   public final Button bookButton;
 
   @NonNull
+  public final ImageButton editButton;
+
+  @NonNull
   public final Button mapButton;
 
   @NonNull
@@ -66,8 +69,8 @@ public final class ActivitySpotDetailBinding implements ViewBinding {
 
   private ActivitySpotDetailBinding(@NonNull CoordinatorLayout rootView,
       @NonNull RecyclerView amenitiesRecycler, @NonNull AppBarLayout appBar,
-      @NonNull ImageButton backButton, @NonNull Button bookButton, @NonNull Button mapButton,
-      @NonNull RatingBar ratingBar, @NonNull TextView reviewCount,
+      @NonNull ImageButton backButton, @NonNull Button bookButton, @NonNull ImageButton editButton,
+      @NonNull Button mapButton, @NonNull RatingBar ratingBar, @NonNull TextView reviewCount,
       @NonNull RecyclerView reviewsRecycler, @NonNull TextView spotAddress,
       @NonNull TextView spotDescription, @NonNull ImageView spotImage, @NonNull TextView spotPrice,
       @NonNull TextView spotTitle) {
@@ -76,6 +79,7 @@ public final class ActivitySpotDetailBinding implements ViewBinding {
     this.appBar = appBar;
     this.backButton = backButton;
     this.bookButton = bookButton;
+    this.editButton = editButton;
     this.mapButton = mapButton;
     this.ratingBar = ratingBar;
     this.reviewCount = reviewCount;
@@ -138,6 +142,12 @@ public final class ActivitySpotDetailBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.edit_button;
+      ImageButton editButton = ViewBindings.findChildViewById(rootView, id);
+      if (editButton == null) {
+        break missingId;
+      }
+
       id = R.id.map_button;
       Button mapButton = ViewBindings.findChildViewById(rootView, id);
       if (mapButton == null) {
@@ -193,8 +203,8 @@ public final class ActivitySpotDetailBinding implements ViewBinding {
       }
 
       return new ActivitySpotDetailBinding((CoordinatorLayout) rootView, amenitiesRecycler, appBar,
-          backButton, bookButton, mapButton, ratingBar, reviewCount, reviewsRecycler, spotAddress,
-          spotDescription, spotImage, spotPrice, spotTitle);
+          backButton, bookButton, editButton, mapButton, ratingBar, reviewCount, reviewsRecycler,
+          spotAddress, spotDescription, spotImage, spotPrice, spotTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -4,11 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.parkit.R;
 import com.parkit.models.User;
 import com.parkit.utils.AuthManager;
@@ -22,6 +24,7 @@ public class ProfileActivity extends AppCompatActivity {
     private ImageView avatarImage;
     private TextView nameText, emailText, roleText, phoneText;
     private Button logoutButton;
+    private SwitchMaterial switchLandlordMode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,7 +41,23 @@ public class ProfileActivity extends AppCompatActivity {
         roleText = findViewById(R.id.role_text);
         phoneText = findViewById(R.id.phone_text);
         logoutButton = findViewById(R.id.logout_button);
+        switchLandlordMode = findViewById(R.id.switch_landlord_mode);
         Button historyButton = findViewById(R.id.history_button);
+        ImageButton backButton = findViewById(R.id.back_button);
+
+        if (backButton != null) {
+            backButton.setOnClickListener(v -> finish());
+        }
+
+        // Configurar Switch según estado guardado
+        boolean isLandlordMode = authManager.isArrendadorModeActive();
+        if (switchLandlordMode != null) {
+            switchLandlordMode.setChecked(isLandlordMode);
+            switchLandlordMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                authManager.setArrendadorModeActive(isChecked);
+                ToastUtil.showInfo(this, isChecked ? "Modo Arrendador activado" : "Modo Cliente activado");
+            });
+        }
 
         if (user != null) {
             // Cargar avatar
@@ -51,7 +70,7 @@ public class ProfileActivity extends AppCompatActivity {
             // Llenar datos
             nameText.setText(user.getName());
             emailText.setText(user.getEmail());
-            roleText.setText(user.isArrendador() ? "🏠 Arrendador" : "🚗 Cliente");
+            roleText.setText(user.isArrendador() ? "ARRENDADOR" : "CLIENTE");
             phoneText.setText(user.getPhone() != null ? user.getPhone() : "No registrado");
 
             // Listener historial

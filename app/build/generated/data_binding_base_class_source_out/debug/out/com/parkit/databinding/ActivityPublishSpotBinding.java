@@ -4,16 +4,20 @@ package com.parkit.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
-import com.google.android.material.progressindicator.LinearProgressIndicator;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.textfield.TextInputEditText;
 import com.parkit.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -24,34 +28,88 @@ public final class ActivityPublishSpotBinding implements ViewBinding {
   private final CoordinatorLayout rootView;
 
   @NonNull
+  public final TextView activityTitle;
+
+  @NonNull
+  public final TextInputEditText addressInput;
+
+  @NonNull
   public final ImageButton backButton;
 
   @NonNull
-  public final Button nextButton;
+  public final TextView btnSugerirPrecio;
 
   @NonNull
-  public final Button prevButton;
+  public final Chip chipCamaras;
 
   @NonNull
-  public final LinearProgressIndicator publishProgress;
+  public final Chip chipCasa;
 
   @NonNull
-  public final FrameLayout stepContainer;
+  public final Chip chipCompartido;
 
   @NonNull
-  public final TextView stepTitle;
+  public final Chip chipSeguridad;
+
+  @NonNull
+  public final Chip chipTechado;
+
+  @NonNull
+  public final TextInputEditText communeInput;
+
+  @NonNull
+  public final TextInputEditText descriptionInput;
+
+  @NonNull
+  public final MaterialCardView imagePickerCard;
+
+  @NonNull
+  public final LinearLayout imagePlaceholder;
+
+  @NonNull
+  public final TextInputEditText priceInput;
+
+  @NonNull
+  public final MaterialButton publishButton;
+
+  @NonNull
+  public final ImageView spotImagePreview;
+
+  @NonNull
+  public final ChipGroup tagsChipGroup;
+
+  @NonNull
+  public final TextInputEditText titleInput;
 
   private ActivityPublishSpotBinding(@NonNull CoordinatorLayout rootView,
-      @NonNull ImageButton backButton, @NonNull Button nextButton, @NonNull Button prevButton,
-      @NonNull LinearProgressIndicator publishProgress, @NonNull FrameLayout stepContainer,
-      @NonNull TextView stepTitle) {
+      @NonNull TextView activityTitle, @NonNull TextInputEditText addressInput,
+      @NonNull ImageButton backButton, @NonNull TextView btnSugerirPrecio,
+      @NonNull Chip chipCamaras, @NonNull Chip chipCasa, @NonNull Chip chipCompartido,
+      @NonNull Chip chipSeguridad, @NonNull Chip chipTechado,
+      @NonNull TextInputEditText communeInput, @NonNull TextInputEditText descriptionInput,
+      @NonNull MaterialCardView imagePickerCard, @NonNull LinearLayout imagePlaceholder,
+      @NonNull TextInputEditText priceInput, @NonNull MaterialButton publishButton,
+      @NonNull ImageView spotImagePreview, @NonNull ChipGroup tagsChipGroup,
+      @NonNull TextInputEditText titleInput) {
     this.rootView = rootView;
+    this.activityTitle = activityTitle;
+    this.addressInput = addressInput;
     this.backButton = backButton;
-    this.nextButton = nextButton;
-    this.prevButton = prevButton;
-    this.publishProgress = publishProgress;
-    this.stepContainer = stepContainer;
-    this.stepTitle = stepTitle;
+    this.btnSugerirPrecio = btnSugerirPrecio;
+    this.chipCamaras = chipCamaras;
+    this.chipCasa = chipCasa;
+    this.chipCompartido = chipCompartido;
+    this.chipSeguridad = chipSeguridad;
+    this.chipTechado = chipTechado;
+    this.communeInput = communeInput;
+    this.descriptionInput = descriptionInput;
+    this.imagePickerCard = imagePickerCard;
+    this.imagePlaceholder = imagePlaceholder;
+    this.priceInput = priceInput;
+    this.publishButton = publishButton;
+    this.spotImagePreview = spotImagePreview;
+    this.tagsChipGroup = tagsChipGroup;
+    this.titleInput = titleInput;
   }
 
   @Override
@@ -81,44 +139,118 @@ public final class ActivityPublishSpotBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.activity_title;
+      TextView activityTitle = ViewBindings.findChildViewById(rootView, id);
+      if (activityTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.address_input;
+      TextInputEditText addressInput = ViewBindings.findChildViewById(rootView, id);
+      if (addressInput == null) {
+        break missingId;
+      }
+
       id = R.id.back_button;
       ImageButton backButton = ViewBindings.findChildViewById(rootView, id);
       if (backButton == null) {
         break missingId;
       }
 
-      id = R.id.next_button;
-      Button nextButton = ViewBindings.findChildViewById(rootView, id);
-      if (nextButton == null) {
+      id = R.id.btn_sugerir_precio;
+      TextView btnSugerirPrecio = ViewBindings.findChildViewById(rootView, id);
+      if (btnSugerirPrecio == null) {
         break missingId;
       }
 
-      id = R.id.prev_button;
-      Button prevButton = ViewBindings.findChildViewById(rootView, id);
-      if (prevButton == null) {
+      id = R.id.chip_camaras;
+      Chip chipCamaras = ViewBindings.findChildViewById(rootView, id);
+      if (chipCamaras == null) {
         break missingId;
       }
 
-      id = R.id.publish_progress;
-      LinearProgressIndicator publishProgress = ViewBindings.findChildViewById(rootView, id);
-      if (publishProgress == null) {
+      id = R.id.chip_casa;
+      Chip chipCasa = ViewBindings.findChildViewById(rootView, id);
+      if (chipCasa == null) {
         break missingId;
       }
 
-      id = R.id.step_container;
-      FrameLayout stepContainer = ViewBindings.findChildViewById(rootView, id);
-      if (stepContainer == null) {
+      id = R.id.chip_compartido;
+      Chip chipCompartido = ViewBindings.findChildViewById(rootView, id);
+      if (chipCompartido == null) {
         break missingId;
       }
 
-      id = R.id.step_title;
-      TextView stepTitle = ViewBindings.findChildViewById(rootView, id);
-      if (stepTitle == null) {
+      id = R.id.chip_seguridad;
+      Chip chipSeguridad = ViewBindings.findChildViewById(rootView, id);
+      if (chipSeguridad == null) {
         break missingId;
       }
 
-      return new ActivityPublishSpotBinding((CoordinatorLayout) rootView, backButton, nextButton,
-          prevButton, publishProgress, stepContainer, stepTitle);
+      id = R.id.chip_techado;
+      Chip chipTechado = ViewBindings.findChildViewById(rootView, id);
+      if (chipTechado == null) {
+        break missingId;
+      }
+
+      id = R.id.commune_input;
+      TextInputEditText communeInput = ViewBindings.findChildViewById(rootView, id);
+      if (communeInput == null) {
+        break missingId;
+      }
+
+      id = R.id.description_input;
+      TextInputEditText descriptionInput = ViewBindings.findChildViewById(rootView, id);
+      if (descriptionInput == null) {
+        break missingId;
+      }
+
+      id = R.id.image_picker_card;
+      MaterialCardView imagePickerCard = ViewBindings.findChildViewById(rootView, id);
+      if (imagePickerCard == null) {
+        break missingId;
+      }
+
+      id = R.id.image_placeholder;
+      LinearLayout imagePlaceholder = ViewBindings.findChildViewById(rootView, id);
+      if (imagePlaceholder == null) {
+        break missingId;
+      }
+
+      id = R.id.price_input;
+      TextInputEditText priceInput = ViewBindings.findChildViewById(rootView, id);
+      if (priceInput == null) {
+        break missingId;
+      }
+
+      id = R.id.publish_button;
+      MaterialButton publishButton = ViewBindings.findChildViewById(rootView, id);
+      if (publishButton == null) {
+        break missingId;
+      }
+
+      id = R.id.spot_image_preview;
+      ImageView spotImagePreview = ViewBindings.findChildViewById(rootView, id);
+      if (spotImagePreview == null) {
+        break missingId;
+      }
+
+      id = R.id.tags_chip_group;
+      ChipGroup tagsChipGroup = ViewBindings.findChildViewById(rootView, id);
+      if (tagsChipGroup == null) {
+        break missingId;
+      }
+
+      id = R.id.title_input;
+      TextInputEditText titleInput = ViewBindings.findChildViewById(rootView, id);
+      if (titleInput == null) {
+        break missingId;
+      }
+
+      return new ActivityPublishSpotBinding((CoordinatorLayout) rootView, activityTitle,
+          addressInput, backButton, btnSugerirPrecio, chipCamaras, chipCasa, chipCompartido,
+          chipSeguridad, chipTechado, communeInput, descriptionInput, imagePickerCard,
+          imagePlaceholder, priceInput, publishButton, spotImagePreview, tagsChipGroup, titleInput);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -4,16 +4,16 @@ package com.parkit.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
-import android.widget.ScrollView;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.textfield.TextInputEditText;
 import com.parkit.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -21,44 +21,50 @@ import java.lang.String;
 
 public final class ActivityRegisterBinding implements ViewBinding {
   @NonNull
-  private final ScrollView rootView;
+  private final CoordinatorLayout rootView;
 
   @NonNull
-  public final EditText confirmPasswordInput;
+  public final ImageButton backButton;
 
   @NonNull
-  public final EditText emailInput;
+  public final TextInputEditText confirmPasswordInput;
+
+  @NonNull
+  public final TextInputEditText emailInput;
 
   @NonNull
   public final TextView loginLink;
 
   @NonNull
-  public final EditText nameInput;
+  public final TextInputEditText nameInput;
 
   @NonNull
-  public final EditText passwordInput;
+  public final TextInputEditText passwordInput;
 
   @NonNull
-  public final EditText phoneInput;
+  public final TextInputEditText phoneInput;
 
   @NonNull
-  public final Button registerButton;
+  public final MaterialButton registerButton;
 
   @NonNull
-  public final RadioButton roleClient;
+  public final MaterialButton roleClient;
 
   @NonNull
-  public final RadioGroup roleGroup;
+  public final MaterialButton roleLandlord;
 
   @NonNull
-  public final RadioButton roleLandlord;
+  public final MaterialButtonToggleGroup roleToggleGroup;
 
-  private ActivityRegisterBinding(@NonNull ScrollView rootView,
-      @NonNull EditText confirmPasswordInput, @NonNull EditText emailInput,
-      @NonNull TextView loginLink, @NonNull EditText nameInput, @NonNull EditText passwordInput,
-      @NonNull EditText phoneInput, @NonNull Button registerButton, @NonNull RadioButton roleClient,
-      @NonNull RadioGroup roleGroup, @NonNull RadioButton roleLandlord) {
+  private ActivityRegisterBinding(@NonNull CoordinatorLayout rootView,
+      @NonNull ImageButton backButton, @NonNull TextInputEditText confirmPasswordInput,
+      @NonNull TextInputEditText emailInput, @NonNull TextView loginLink,
+      @NonNull TextInputEditText nameInput, @NonNull TextInputEditText passwordInput,
+      @NonNull TextInputEditText phoneInput, @NonNull MaterialButton registerButton,
+      @NonNull MaterialButton roleClient, @NonNull MaterialButton roleLandlord,
+      @NonNull MaterialButtonToggleGroup roleToggleGroup) {
     this.rootView = rootView;
+    this.backButton = backButton;
     this.confirmPasswordInput = confirmPasswordInput;
     this.emailInput = emailInput;
     this.loginLink = loginLink;
@@ -67,13 +73,13 @@ public final class ActivityRegisterBinding implements ViewBinding {
     this.phoneInput = phoneInput;
     this.registerButton = registerButton;
     this.roleClient = roleClient;
-    this.roleGroup = roleGroup;
     this.roleLandlord = roleLandlord;
+    this.roleToggleGroup = roleToggleGroup;
   }
 
   @Override
   @NonNull
-  public ScrollView getRoot() {
+  public CoordinatorLayout getRoot() {
     return rootView;
   }
 
@@ -98,14 +104,20 @@ public final class ActivityRegisterBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.back_button;
+      ImageButton backButton = ViewBindings.findChildViewById(rootView, id);
+      if (backButton == null) {
+        break missingId;
+      }
+
       id = R.id.confirm_password_input;
-      EditText confirmPasswordInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText confirmPasswordInput = ViewBindings.findChildViewById(rootView, id);
       if (confirmPasswordInput == null) {
         break missingId;
       }
 
       id = R.id.email_input;
-      EditText emailInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText emailInput = ViewBindings.findChildViewById(rootView, id);
       if (emailInput == null) {
         break missingId;
       }
@@ -117,50 +129,50 @@ public final class ActivityRegisterBinding implements ViewBinding {
       }
 
       id = R.id.name_input;
-      EditText nameInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText nameInput = ViewBindings.findChildViewById(rootView, id);
       if (nameInput == null) {
         break missingId;
       }
 
       id = R.id.password_input;
-      EditText passwordInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText passwordInput = ViewBindings.findChildViewById(rootView, id);
       if (passwordInput == null) {
         break missingId;
       }
 
       id = R.id.phone_input;
-      EditText phoneInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText phoneInput = ViewBindings.findChildViewById(rootView, id);
       if (phoneInput == null) {
         break missingId;
       }
 
       id = R.id.register_button;
-      Button registerButton = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton registerButton = ViewBindings.findChildViewById(rootView, id);
       if (registerButton == null) {
         break missingId;
       }
 
       id = R.id.role_client;
-      RadioButton roleClient = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton roleClient = ViewBindings.findChildViewById(rootView, id);
       if (roleClient == null) {
         break missingId;
       }
 
-      id = R.id.role_group;
-      RadioGroup roleGroup = ViewBindings.findChildViewById(rootView, id);
-      if (roleGroup == null) {
-        break missingId;
-      }
-
       id = R.id.role_landlord;
-      RadioButton roleLandlord = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton roleLandlord = ViewBindings.findChildViewById(rootView, id);
       if (roleLandlord == null) {
         break missingId;
       }
 
-      return new ActivityRegisterBinding((ScrollView) rootView, confirmPasswordInput, emailInput,
-          loginLink, nameInput, passwordInput, phoneInput, registerButton, roleClient, roleGroup,
-          roleLandlord);
+      id = R.id.role_toggle_group;
+      MaterialButtonToggleGroup roleToggleGroup = ViewBindings.findChildViewById(rootView, id);
+      if (roleToggleGroup == null) {
+        break missingId;
+      }
+
+      return new ActivityRegisterBinding((CoordinatorLayout) rootView, backButton,
+          confirmPasswordInput, emailInput, loginLink, nameInput, passwordInput, phoneInput,
+          registerButton, roleClient, roleLandlord, roleToggleGroup);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -6,6 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ParkingSpot implements Serializable {
+    @com.google.gson.annotations.SerializedName("imageUrl")
+    private String imageUrl;
+    @SerializedName("ownerId")
+    private String ownerId;
+
     @SerializedName("id")
     private String id;
 
@@ -18,10 +23,10 @@ public class ParkingSpot implements Serializable {
     @SerializedName("commune")
     private String commune;
 
-    @SerializedName("lat")
+    @SerializedName("latitude")
     private double latitude;
 
-    @SerializedName("lng")
+    @SerializedName("longitude")
     private double longitude;
 
     @SerializedName("pricePerMinute")
@@ -46,6 +51,9 @@ public class ParkingSpot implements Serializable {
     private boolean availability;
 
     // Getters y Setters
+    public String getOwnerId() { return ownerId; }
+    public void setOwnerId(String ownerId) { this.ownerId = ownerId; }
+
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 
@@ -81,6 +89,9 @@ public class ParkingSpot implements Serializable {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
     public boolean isAvailability() { return availability; }
     public void setAvailability(boolean availability) { this.availability = availability; }

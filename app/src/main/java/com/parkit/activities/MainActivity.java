@@ -20,6 +20,7 @@ import com.parkit.utils.MockData;
 import com.parkit.utils.ParkitService;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -40,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
     private EditText searchInput;
     private TextView userGreeting;
     private ImageButton profileButton;
+    private ExtendedFloatingActionButton fabPublish;
     private AuthManager authManager;
     private String selectedCommune = "Todas";
 
@@ -55,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
         searchInput = findViewById(R.id.search_input);
         userGreeting = findViewById(R.id.user_greeting);
         profileButton = findViewById(R.id.profile_button);
+        fabPublish = findViewById(R.id.fab_publish);
 
         adapter = new ParkingSpotAdapter(filteredSpots, spot -> {
             Intent intent = new Intent(MainActivity.this, SpotDetailActivity.class);
@@ -69,11 +72,25 @@ public class MainActivity extends AppCompatActivity {
         if (currentUser != null) {
             String firstName = currentUser.getName().split(" ")[0];
             userGreeting.setText("Hola, " + firstName + " 👋");
+
+            // Mostrar botón de publicar según el "Modo Arrendador" (Interfaz Dual)
+            boolean isLandlordMode = authManager.isArrendadorModeActive();
+            if (isLandlordMode) {
+                fabPublish.setVisibility(android.view.View.VISIBLE);
+                fabPublish.setOnClickListener(v -> {
+                    startActivity(new Intent(MainActivity.this, PublishSpotActivity.class));
+                });
+            } else {
+                fabPublish.setVisibility(android.view.View.GONE);
+            }
         }
 
         profileButton.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, ProfileActivity.class));
         });
+
+        // Aplicar visibilidad inicial
+        updateFabVisibility();
 
         searchInput.addTextChangedListener(new android.text.TextWatcher() {
             @Override
@@ -85,8 +102,27 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(android.text.Editable s) {}
         });
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Sincronizar visibilidad cada vez que volvemos a la pantalla
+        updateFabVisibility();
+        // Refrescar la lista de estacionamientos automáticamente
         fetchSpotsFromServer();
+    }
+
+    private void updateFabVisibility() {
+        if (fabPublish != null) {
+            boolean isLandlordMode = authManager.isArrendadorModeActive();
+            fabPublish.setVisibility(isLandlordMode ? android.view.View.VISIBLE : android.view.View.GONE);
+            if (isLandlordMode) {
+                fabPublish.setOnClickListener(v -> {
+                    startActivity(new Intent(MainActivity.this, PublishSpotActivity.class));
+                });
+            }
+        }
     }
 
     private void fetchSpotsFromServer() {

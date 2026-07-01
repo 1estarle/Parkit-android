@@ -18,12 +18,16 @@ public class AuthManager {
     private static final String KEY_USER = "user";
     private static final String KEY_LOGGED_IN = "logged_in";
     private static final String KEY_TOKEN = "token";
+    private static final String KEY_LANDLORD_MODE = "landlord_mode_active";
+    private static final String PREFS_NAME_CORE = "ParkitPrefs";
 
     private SharedPreferences prefs;
+    private SharedPreferences corePrefs;
     private Gson gson;
 
     public AuthManager(Context context) {
         this.gson = new Gson();
+        this.corePrefs = context.getSharedPreferences(PREFS_NAME_CORE, Context.MODE_PRIVATE);
 
         try {
             MasterKey masterKey = new MasterKey.Builder(context)
@@ -74,5 +78,13 @@ public class AuthManager {
 
     public void logout() {
         prefs.edit().clear().apply();
+    }
+
+    public void setArrendadorModeActive(boolean active) {
+        corePrefs.edit().putBoolean(KEY_LANDLORD_MODE, active).apply();
+    }
+
+    public boolean isArrendadorModeActive() {
+        return corePrefs.getBoolean(KEY_LANDLORD_MODE, false);
     }
 }

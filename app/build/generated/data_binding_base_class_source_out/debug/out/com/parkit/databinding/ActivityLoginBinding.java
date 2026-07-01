@@ -4,8 +4,6 @@ package com.parkit.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -14,6 +12,9 @@ import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.textfield.TextInputEditText;
 import com.parkit.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -24,10 +25,10 @@ public final class ActivityLoginBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
-  public final LinearLayout demoCredentialsContainer;
+  public final MaterialCardView demoCredentialsContainer;
 
   @NonNull
-  public final EditText emailInput;
+  public final TextInputEditText emailInput;
 
   @NonNull
   public final TextView forgotPassword;
@@ -36,7 +37,7 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final LinearLayout inputContainer;
 
   @NonNull
-  public final Button loginButton;
+  public final MaterialButton loginButton;
 
   @NonNull
   public final ImageView loginLogo;
@@ -48,16 +49,20 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final TextView loginWelcome;
 
   @NonNull
-  public final EditText passwordInput;
+  public final MaterialCardView logoCard;
+
+  @NonNull
+  public final TextInputEditText passwordInput;
 
   @NonNull
   public final TextView signupLink;
 
   private ActivityLoginBinding(@NonNull ConstraintLayout rootView,
-      @NonNull LinearLayout demoCredentialsContainer, @NonNull EditText emailInput,
+      @NonNull MaterialCardView demoCredentialsContainer, @NonNull TextInputEditText emailInput,
       @NonNull TextView forgotPassword, @NonNull LinearLayout inputContainer,
-      @NonNull Button loginButton, @NonNull ImageView loginLogo, @NonNull TextView loginSubtitle,
-      @NonNull TextView loginWelcome, @NonNull EditText passwordInput,
+      @NonNull MaterialButton loginButton, @NonNull ImageView loginLogo,
+      @NonNull TextView loginSubtitle, @NonNull TextView loginWelcome,
+      @NonNull MaterialCardView logoCard, @NonNull TextInputEditText passwordInput,
       @NonNull TextView signupLink) {
     this.rootView = rootView;
     this.demoCredentialsContainer = demoCredentialsContainer;
@@ -68,6 +73,7 @@ public final class ActivityLoginBinding implements ViewBinding {
     this.loginLogo = loginLogo;
     this.loginSubtitle = loginSubtitle;
     this.loginWelcome = loginWelcome;
+    this.logoCard = logoCard;
     this.passwordInput = passwordInput;
     this.signupLink = signupLink;
   }
@@ -100,13 +106,13 @@ public final class ActivityLoginBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.demo_credentials_container;
-      LinearLayout demoCredentialsContainer = ViewBindings.findChildViewById(rootView, id);
+      MaterialCardView demoCredentialsContainer = ViewBindings.findChildViewById(rootView, id);
       if (demoCredentialsContainer == null) {
         break missingId;
       }
 
       id = R.id.email_input;
-      EditText emailInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText emailInput = ViewBindings.findChildViewById(rootView, id);
       if (emailInput == null) {
         break missingId;
       }
@@ -124,7 +130,7 @@ public final class ActivityLoginBinding implements ViewBinding {
       }
 
       id = R.id.login_button;
-      Button loginButton = ViewBindings.findChildViewById(rootView, id);
+      MaterialButton loginButton = ViewBindings.findChildViewById(rootView, id);
       if (loginButton == null) {
         break missingId;
       }
@@ -147,8 +153,14 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.logo_card;
+      MaterialCardView logoCard = ViewBindings.findChildViewById(rootView, id);
+      if (logoCard == null) {
+        break missingId;
+      }
+
       id = R.id.password_input;
-      EditText passwordInput = ViewBindings.findChildViewById(rootView, id);
+      TextInputEditText passwordInput = ViewBindings.findChildViewById(rootView, id);
       if (passwordInput == null) {
         break missingId;
       }
@@ -161,7 +173,7 @@ public final class ActivityLoginBinding implements ViewBinding {
 
       return new ActivityLoginBinding((ConstraintLayout) rootView, demoCredentialsContainer,
           emailInput, forgotPassword, inputContainer, loginButton, loginLogo, loginSubtitle,
-          loginWelcome, passwordInput, signupLink);
+          loginWelcome, logoCard, passwordInput, signupLink);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

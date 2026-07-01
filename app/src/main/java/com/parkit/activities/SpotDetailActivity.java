@@ -2,7 +2,9 @@ package com.parkit.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
@@ -16,6 +18,8 @@ import com.parkit.adapters.AmenityAdapter;
 import com.parkit.adapters.ReviewAdapter;
 import com.parkit.models.ParkingSpot;
 import com.parkit.models.Review;
+import com.parkit.models.User;
+import com.parkit.utils.AuthManager;
 import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
@@ -30,6 +34,8 @@ public class SpotDetailActivity extends AppCompatActivity {
     private TextView reviewCount;
     private RecyclerView amenitiesRecycler, reviewsRecycler;
     private Button bookButton, mapButton;
+    private ImageButton editButton;
+    private AuthManager authManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,13 +56,16 @@ public class SpotDetailActivity extends AppCompatActivity {
         reviewsRecycler = findViewById(R.id.reviews_recycler);
         bookButton = findViewById(R.id.book_button);
         mapButton = findViewById(R.id.map_button);
+        editButton = findViewById(R.id.edit_button);
+        
+        authManager = new AuthManager(this);
 
         if (!spot.getImages().isEmpty()) {
             Glide.with(this).load(spot.getImages().get(0)).placeholder(R.drawable.ic_placeholder).into(spotImage);
         }
 
         spotTitle.setText(spot.getTitle());
-        spotAddress.setText("📍 " + spot.getAddress());
+        spotAddress.setText("📍 " + spot.getCommune());
         spotPrice.setText("$" + spot.getPricePerMinute() + "/min");
         spotDescription.setText(spot.getDescription());
         ratingBar.setRating((float) spot.getRating());
@@ -79,6 +88,17 @@ public class SpotDetailActivity extends AppCompatActivity {
             intent.putExtra("spot", spot);
             startActivity(intent);
         });
+
+        // Configurar botón editar si el usuario es el dueño (simulado)
+        User currentUser = authManager.getUser();
+        if (currentUser != null && currentUser.isArrendador()) {
+            editButton.setVisibility(View.VISIBLE);
+            editButton.setOnClickListener(v -> {
+                Intent intent = new Intent(SpotDetailActivity.this, PublishSpotActivity.class);
+                intent.putExtra("edit_spot", spot);
+                startActivity(intent);
+            });
+        }
 
         findViewById(R.id.back_button).setOnClickListener(v -> finish());
     }
